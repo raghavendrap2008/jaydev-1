@@ -72,7 +72,9 @@ def home_v2(g):
   <div class="wrap">
     <div class="sai-stats__row">
       <div class="sai-stat"><b>30+</b><span>Years of experience</span></div>
+      <div class="sai-stat"><b>25,000+</b><span>Happy clients</span></div>
       <div class="sai-stat"><b>100%</b><span>Private &amp; confidential</span></div>
+      <div class="sai-stat"><b>24/7</b><span>Available to help</span></div>
       <div class="sai-stat"><b>Worldwide</b><span>By WhatsApp &amp; phone</span></div>
     </div>
   </div>
@@ -125,7 +127,7 @@ def home_v2(g):
 <section class="sai-sec sai-om" aria-labelledby="why-h">
   <div class="wrap">
     <div class="sai-why">
-      <h2 id="why-h">Why people choose Jaydev</h2>
+      <h2 id="why-h">Why choose Jaydev?</h2>
       <ul>
         <li><b>He listens first.</b> Your session starts with your story, not a script.</li>
         <li><b>He tells you the truth.</b> If he sees no sign of negative work, he will say so.</li>
@@ -138,7 +140,7 @@ def home_v2(g):
 
 <section class="sai-sec sai-saffron" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="sai-head"><h2 class="sai-title" id="svc-h">Our special services</h2>{orn}
+    <div class="sai-head"><p class="sai-eyebrow">Our services</p><h2 class="sai-title" id="svc-h">Powerful guidance for every area of your life</h2>{orn}
       <p>Readings, healing and protection for the problems people bring to {NAME} most often.</p></div>
     <div class="sai-svcs">{special_html}</div>
   </div>

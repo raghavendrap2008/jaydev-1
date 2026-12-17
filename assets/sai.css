@@ -56,12 +56,15 @@ html { overflow-x: clip; }
 
 /* 1. banner slider */
 .sai-stats { background: var(--maroon-2); border-block: 1px solid rgb(255 201 74 / .25); padding-block: clamp(22px, 3vw, 34px); }
-.sai-stats__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 3vw, 40px); align-items: center; }
+.sai-stats__row { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(8px, 2vw, 28px); align-items: center; }
 .sai-stat { text-align: center; }
 .sai-stat + .sai-stat { border-left: 1px solid rgb(255 201 74 / .22); }
-.sai-stat b { display: block; font: 800 clamp(30px, 5vw, 52px)/1 "Playfair Display", serif; background: linear-gradient(100deg, #ffe7a3, var(--gold) 45%, var(--saffron)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.sai-stat span { display: block; margin-top: 8px; color: var(--cream); font-size: clamp(11px, 1.3vw, 15px); letter-spacing: .06em; text-transform: uppercase; opacity: .82; }
+.sai-stat b { display: block; font: 800 clamp(26px, 3.2vw, 46px)/1 "Playfair Display", serif; background: linear-gradient(100deg, #ffe7a3, var(--gold) 45%, var(--saffron)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sai-stat span { display: block; margin-top: 8px; color: var(--cream); font-size: clamp(10px, 1.1vw, 14px); letter-spacing: .05em; text-transform: uppercase; opacity: .82; }
+@media (max-width: 720px) { .sai-stats__row { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; } .sai-stat:nth-child(3n+1) { border-left: none; } }
+@media (max-width: 420px) { .sai-stats__row { grid-template-columns: repeat(2, 1fr); } .sai-stat:nth-child(3n+1) { border-left: 1px solid rgb(255 201 74 / .22); } .sai-stat:nth-child(2n+1) { border-left: none; } }
 .sai-hero { background: var(--maroon); padding-block: 16px 8px; }
+.sai-eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: clamp(11px, 1.2vw, 14px); font-weight: 700; margin-bottom: 8px; color: var(--maroon); opacity: .72; }
 .sai-hero__grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px, 5vw, 64px); align-items: center; padding-block: clamp(28px, 5vw, 60px); }
 .sai-hero__kicker { color: var(--gold); text-transform: uppercase; letter-spacing: .14em; font-size: clamp(11px, 1.2vw, 14px); font-weight: 600; }
 .sai-hero__title { margin-top: 16px; font: 800 clamp(36px, 5.6vw, 76px)/1.03 "Playfair Display", serif; color: var(--cream); text-transform: uppercase; letter-spacing: .005em; }
