@@ -1,0 +1,214 @@
+/* Page CSS for Master Sai: only what the kit lacks (inside visuals, the service lists, the prayer wall). */
+.nav__logo { display: inline-flex; align-items: center; gap: 10px; }
+.logo-mark { width: 28px; height: 28px; flex: none; }
+.hero__media > img { object-position: var(--ly-pos, 50% 40%); }
+
+/* the eight most-asked: portrait tiles in two rows */
+#help .tile__media, #related .tile__media { --tile-ratio: 4 / 5; }
+#nyc .tile__media { --tile-ratio: 1 / 1; }
+#help .tile > p { color: var(--muted); }
+
+/* all 28 services: four groups, a picture over each list */
+.svc-groups { align-items: stretch; }
+.svc-group { display: grid; gap: var(--s-4); align-content: start; }
+.svc-group .tile__media { --tile-ratio: 16 / 9; }
+.svc-group h3 { font: 500 var(--t-card)/1.3 var(--font-text); }
+.svc-group ul { list-style: none; margin: 0; padding: 0; }
+.svc-group li a { display: flex; align-items: center; min-height: 40px; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; }
+.svc-group li a:hover { color: var(--action); }
+
+/* prayers wall on the dark band */
+.pr-item { display: grid; gap: var(--s-3); color: inherit; text-decoration: none; }
+.pr-item .tile__media { --tile-ratio: 9 / 16; }
+.pr-item { min-width: 0; grid-template-columns: minmax(0, 1fr); }
+.pr-item h3 { min-width: 0; overflow-wrap: anywhere; font: 500 var(--t-body)/1.4 var(--font-text); }
+.pr-frame { height: min(620px, 70svh); }
+.pr-frame > img { width: 100%; height: 100%; object-fit: cover; }
+
+@media (max-width: 1279px) { .pr-item h3 { font-size: var(--t-small); } }
+
+/* service pages */
+.prose p + p { margin-top: var(--s-4); }
+.prose p:not(.t-small) { font-size: var(--t-lead); line-height: 1.55; max-width: 34em; }
+.signs { padding: var(--s-6); background: var(--surface); border-radius: var(--r-lg); }
+.signs h3 { font: 500 var(--t-card)/1.3 var(--font-text); margin-bottom: var(--s-4); }
+
+@media (max-width: 1023px) {
+  .svc-groups > .svc-group { grid-column: span 6; }
+  .grid.tiles > .tile.span-3 { grid-column: span 3; }
+  .tiles > .tile > p { display: none; }
+  .tiles .tile__head h3 { font-size: var(--t-body); }
+  .pr-wall > .pr-item { grid-column: span 4; }
+}
+@media (max-width: 639px) {
+  .svc-group { grid-template-columns: minmax(0, 1fr) 56px; align-items: center; column-gap: var(--s-4); }
+  .svc-group .tile__media { --tile-ratio: 1 / 1; width: 56px; border-radius: var(--r-sm); grid-column: 2; grid-row: 1; }
+  .svc-group h3 { grid-column: 1; grid-row: 1; }
+  .svc-group ul { grid-column: 1 / -1; }
+  .svc-groups > .svc-group { grid-column: 1 / -1; }
+  .svc-group ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12px; }
+  .svc-group li a { min-height: 44px; font-size: 15px; line-height: 1.3; padding: 6px 0; }
+  .grid.tiles > .tile.span-3 { grid-column: span 6; }
+  .tiles > .tile > p { display: block; }
+  #help .tile__media, #related .tile__media, #nyc .tile__media { --tile-ratio: 6 / 7; }
+  .pr-wall > .pr-item { grid-column: span 6; }
+  .pr-frame { height: 420px; }
+}
+
+/* about: the statement, then three plain facts at the foot of the screen */
+.about-facts { margin-top: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gutter); }
+.about-facts dt { color: var(--muted); font-size: var(--t-small); }
+.about-facts dd { margin: var(--s-2) 0 0; font-size: var(--t-lead); }
+.about-facts a { color: inherit; display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+@media (max-width: 639px) {
+  .hero .ly-float { display: none; }
+  .about-facts { grid-template-columns: 1fr; gap: var(--s-5); }
+}
+
+/* how a reading works: three photographs, a step under each */
+#how .tile__media { --tile-ratio: 4 / 3; }
+@media (max-width: 1023px) { #how .step { grid-column: 1 / -1; } #how .tile__media { --tile-ratio: 16 / 9; } }
+
+/* the client's floating WhatsApp button (his main channel), the real green mark */
+.wa-fab { position: fixed; right: 24px; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 11; width: 60px; height: 60px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: #25d366; box-shadow: 0 6px 20px rgba(28, 20, 18, .22);
+  transition: transform 200ms var(--ease, ease), box-shadow 200ms var(--ease, ease); }
+.wa-fab svg { width: 32px; height: 32px; }
+.wa-fab:hover { transform: translateY(-2px); box-shadow: 0 10px 26px rgba(28, 20, 18, .28); }
+.wa-fab:active { transform: translateY(0) scale(.97); }
+@media (max-width: 639px) { .wa-fab { right: 16px; bottom: calc(var(--bar, 0px) + 16px); width: 56px; height: 56px; } }
+
+/* areas page: every state, most asked first */
+.state-list { list-style: none; margin: 0; padding: 0; columns: 4; column-gap: var(--gutter, 24px); }
+.state-list li { break-inside: avoid; border-bottom: 1px solid color-mix(in srgb, var(--p-ink) 12%, transparent); }
+.state-list a { display: flex; align-items: center; min-height: 44px; text-decoration: none; color: inherit; }
+.state-list a:hover { color: var(--p-accent); }
+@media (max-width: 1024px) { .state-list { columns: 3; } }
+@media (max-width: 600px) { .state-list { columns: 2; } }
+/* the kit stretches an odd last tile across the row on phones; keep it short */
+@media (max-width: 639px) { #nyc .tile:last-child .tile__media { --tile-ratio: 16 / 9; } }
+.country-list span { display: flex; align-items: center; min-height: 44px; }
+/* desktop: the phone is in the hero and footer. Small laptops also drop Home (the logo), Booking (the red button)
+   and Countries (inside Locations); the phone menu keeps them all */
+@media (min-width: 1024px) { .nav__tel { display: none; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .nav__item--m { display: none; } }
+.prose p a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.prose p a:hover { color: var(--p-accent); }
+#about .about-h { margin-bottom: var(--s-5, 24px); font-size: clamp(40px, 5.2vw, 72px); line-height: 1.02; }
+#about .about-h + .mo-wh__text { margin-top: 0; }
+
+/* menus: columns on a computer, tap-to-open lists on a phone */
+.menu-phone { display: none; }
+@media (max-width: 1023px) {
+  .menu-desk { display: none !important; }
+  .menu-phone { display: block; }
+  .mp, .mp__solo { border-bottom: 1px solid var(--line); }
+  .mp > summary, .mp__solo { display: flex; align-items: center; justify-content: space-between; min-height: 52px; font-size: 17px; font-weight: 500; cursor: pointer; list-style: none; color: inherit; text-decoration: none; }
+  .mp > summary::-webkit-details-marker { display: none; }
+  .mp > summary .chev { width: 14px; height: 14px; opacity: .6; transition: transform var(--dur) var(--ease); }
+  .mp[open] > summary .chev { transform: rotate(180deg); }
+  .mp[open] > summary { color: var(--p-accent); }
+  .mp__list { display: grid; padding: 0 0 12px 14px; border-left: 2px solid var(--p-accent); margin: 0 0 12px 2px; }
+  .mp__list a { display: flex; align-items: center; min-height: 44px; font-size: 16px; color: inherit; text-decoration: none; }
+  .mp__h { margin: 10px 0 2px; font-size: 13px; color: var(--muted); }
+  .mp__all { font-weight: 600; color: var(--p-accent) !important; }
+}
+
+/* phones and tablets: a section is as tall as what it holds, no empty screen below it (client asked) */
+@media (max-width: 1023px) {
+  main > :is(section, .section):not(.hero, .section--hero), footer.closing { min-height: 0 !important; height: auto !important; }
+  main > :is(section, .section).g2m > :is(.wrap, .container), footer.closing.g2m > .wrap { grid-template-rows: auto auto; row-gap: 32px; }
+}
+@media (max-width: 639px) { :root { --padt: 56px; --padb: 40px; } }
+/* the action bar only covers the page's end, so only the footer keeps room for it */
+@media (max-width: 1023px) { main > :is(section, .section):not(.hero, .section--hero) { padding-bottom: var(--padb); } }
+
+/* service pages: the four steps of a session */
+.steps-list { list-style: none; margin: 0; padding: 0; counter-reset: st; display: grid; gap: 20px; }
+.steps-list li { counter-increment: st; display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; }
+.steps-list li::before { content: counter(st); grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--p-accent); color: var(--p-accent-ink); font-weight: 600; }
+.steps-list h3 { margin: 4px 0 4px; font-size: 18px; font-family: var(--font-text); font-weight: 600; letter-spacing: 0; }
+.steps-list p { margin: 0; color: var(--muted); }
+#session .signs { background: var(--p-bg); }
+/* phones and tablets: the phone number sits in the bar beside the menu button (the kit hides the bar's actions when the page has an action bar) */
+@media (max-width: 1023px) {
+  .nav:not(.is-open) .nav__actions { display: flex !important; margin-left: auto; gap: 0; }
+  .nav:not(.is-open) .nav__actions .btn { display: none !important; }
+  .nav:not(.is-open) .nav__actions > .nav__tel { display: inline-flex !important; align-items: center; min-height: 44px; padding-inline: 8px; font-size: 15px; font-weight: 600; white-space: nowrap; }
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: 8px; }
+}
+@media (max-width: 359px) { .nav:not(.is-open) .nav__actions > .nav__tel { font-size: 13px; padding-inline: 4px; } }
+
+/* ---------- Sai theme: ruby and maroon grounds, a saffron band, gold light. No white, no black. ----------
+   Colours follow 21st.dev "Red Dark" (crimson #3b5bdb, gold #d4af35, Playfair), set on ruby instead of black. */
+:root { --saffron: #ff9f1c; --gold: #ffc94a; --crimson: #3b5bdb; }
+body { background: radial-gradient(80% 50% at 50% 0%, #17204a, transparent 70%) fixed, var(--p-bg); }
+.ground-surface { background: linear-gradient(180deg, #1a2550, #0a1230); }
+
+/* hero: deep crimson shading, a soft gold light behind a gold-framed picture. No lines, no rays. */
+.hero--sun { position: relative; isolation: isolate; overflow: hidden; background:
+  radial-gradient(45% 60% at 76% 48%, rgb(255 170 60 / .42), transparent 72%),
+  radial-gradient(70% 90% at 0% 0%, rgb(59 91 219 / .55), transparent 65%),
+  linear-gradient(165deg, #20409a 0%, #142052 50%, #0c1534 100%); }
+.hero--sun::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; z-index: -1;
+  background: linear-gradient(90deg, transparent, rgb(255 201 74 / .55), transparent); }
+.hero--sun h1 { color: #fff4e6; text-shadow: 0 2px 40px rgb(8 12 36 / .45); }
+.hero--sun h1 em { font-style: italic; background: linear-gradient(100deg, #ffe7a3, #ffc94a 45%, #f59e1c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero--sun .hero__lead { color: #f9dccb; }
+.hero__orn { display: block; width: 112px; height: 10px; margin-bottom: var(--s-4);
+  background: linear-gradient(90deg, transparent, #ffc94a) left center / 48px 1px no-repeat, linear-gradient(270deg, transparent, #ffc94a) right center / 48px 1px no-repeat; position: relative; }
+.hero__orn::before { content: ""; position: absolute; left: 50%; top: 50%; width: 7px; height: 7px; translate: -50% -50%; rotate: 45deg; background: #ffc94a; }
+.hero--sun .hero__kicker { color: #ffd77a; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+.hero--sun .hero__kicker .dot { background: #ffc94a; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgb(255 201 74 / .7); } 70%, 100% { box-shadow: 0 0 0 10px rgb(255 201 74 / 0); } }
+.hero__facts { list-style: none; margin: var(--s-6) 0 0; padding: var(--s-5) 0 0; border-top: 1px solid rgb(255 201 74 / .22);
+  display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-5); font-size: var(--t-small); color: #f3cdb8; }
+.hero__facts li { display: inline-flex; align-items: center; gap: 8px; }
+.hero__facts li::before { content: ""; width: 6px; height: 6px; rotate: 45deg; background: #ffc94a; flex: none; }
+/* the picture: a gold double frame and a warm halo */
+.hero--sun .hero__media { outline: 1px solid rgb(255 201 74 / .55); outline-offset: 8px;
+  box-shadow: 0 0 0 1px rgb(255 201 74 / .7), 0 40px 90px -30px rgb(6 9 28 / .8), 0 0 120px -20px rgb(255 160 50 / .45); }
+.ly-float { background: rgb(12 20 52 / .78); color: #fff1e2; -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgb(255 201 74 / .35); }
+
+/* the main action: gold, with a shine that crosses every few seconds (in the background, so the kit's ::after stays its own) */
+.btn--primary { --shine: linear-gradient(100deg, transparent 40%, rgb(255 255 255 / .55) 50%, transparent 60%);
+  background: var(--shine), linear-gradient(135deg, #ffe08a, var(--gold) 40%, var(--saffron)); background-size: 250% 100%, 100% 100%; background-repeat: no-repeat;
+  color: #0a1230; animation: shine 4.5s ease-in-out infinite; box-shadow: 0 10px 30px -8px rgb(255 159 28 / .6), inset 0 1px 0 rgb(255 255 255 / .6); }
+.btn--primary:hover { box-shadow: 0 14px 38px -8px rgb(255 159 28 / .85), inset 0 1px 0 rgb(255 255 255 / .6); filter: saturate(1.2); }
+@keyframes shine { 0%, 55% { background-position: 160% 0, 0 0; } 100% { background-position: -60% 0, 0 0; } }
+/* on the saffron band the button turns crimson */
+.ground-inverse .btn--primary { background: var(--shine), linear-gradient(135deg, #3b5bdb, #1e2d63); background-size: 250% 100%, 100% 100%; background-repeat: no-repeat;
+  color: #fff1e2; box-shadow: 0 10px 28px -10px rgb(30 45 99 / .8); }
+
+/* the saffron band */
+.ground-inverse { background: linear-gradient(135deg, #ffb52e, #f4a118 45%, #e8770c); }
+
+/* headings: the quiet half turns gold italic (crimson on the saffron band) */
+h2 .muted { color: var(--gold); font-style: italic; }
+.ground-inverse h2 .muted { color: #20409a; }
+
+/* cards: a gold ring and warm glow on hover */
+.tile__media { transition: box-shadow .35s ease; box-shadow: 0 0 0 1px rgb(255 201 74 / .18); }
+a.tile:hover .tile__media, a.pr-item:hover .tile__media { box-shadow: 0 0 0 2px var(--gold), 0 18px 44px -12px rgb(255 159 28 / .45); }
+.tile__head h3 { transition: color .2s; }
+a.tile:hover .tile__head h3 { color: var(--gold); }
+.ground-inverse a.pr-item:hover .tile__media { box-shadow: 0 0 0 2px #20409a, 0 18px 44px -12px rgb(17 26 62 / .5); }
+
+.about-facts dt, .svc-group h3 { color: var(--gold); font-weight: 600; }
+.mo-wh__text strong { color: var(--gold); }
+.svc-group li a:hover { color: var(--gold); }
+
+/* the top bar: ruby glass with a thin gold line */
+.nav { border-bottom: 1px solid rgb(255 201 74 / .3); }
+
+/* closing call to action: bright crimson with saffron light */
+.closing__cta > .btn { flex: none; }
+.closing__cta { position: relative; isolation: isolate; overflow: hidden; border-radius: var(--r-lg); padding: clamp(24px, 4vw, 48px); color: #fff4e6;
+  background: radial-gradient(60% 80% at 85% 20%, rgb(255 159 28 / .6), transparent 70%), linear-gradient(150deg, #2a4aa8, #17204a);
+  box-shadow: 0 0 0 1px rgb(255 201 74 / .35); }
+.closing__cta h2 { color: #fff4e6; }
+.closing__cta .t-lead { color: #fde2cf; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--primary, .hero--sun .hero__kicker .dot { animation: none; }
+}
