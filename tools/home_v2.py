@@ -16,31 +16,22 @@ def home_v2(g):
             f'<span><b>{PHONE}</b><small>Call today</small></span></a>')
     orn = '<span class="sai-orn" aria-hidden="true"></span>'
 
-    slides = [
-        ('Resolve', 'your love problems', 'rama-sita.jpg', 'Rama and Sita together in a painting of gold and red', '50% 20%'),
-        ('Remove', 'black magic and negative energy', 'pray-shiva.jpg', 'Shiva in meditation with his trident before a red sun', '50% 30%'),
-        ('Heal', 'your mind, body and soul', 'healing.jpg', 'A figure of soft light sitting in prayer', '50% 30%'),
-    ]
-    slide_html = ''
-    for i, (a, t, f, alt, pos) in enumerate(slides):
-        on = ' is-on' if i == 0 else ''
-        hid = '' if i == 0 else ' aria-hidden="true"'
-        slide_html += (f'<div class="sai-slide{on}" role="group" aria-roledescription="slide" aria-label="{i + 1} of {len(slides)}"{hid}>'
-                       f'<div class="sai-slide__panel"><p class="sai-slide__t"><span class="sai-script">{a}</span> {e(t)}</p>'
-                       f'<p class="sai-slide__with"><span>with the help of psychic</span></p>'
-                       f'<p class="sai-slide__name"><b>{e(NAME)}</b></p>{call}</div>'
-                       f'<div class="sai-slide__img">{img(f, alt, lazy=(i > 0), pos=pos)}</div></div>')
-    dots = ''.join(f'<button type="button" aria-label="Show slide {i + 1}"' + (' aria-current="true"' if i == 0 else '') + '></button>' for i in range(len(slides)))
+    hero_alt = 'Rama and Sita together in a painting of gold'
     hero_html = f'''
-<section class="sai-hero" aria-label="Jaydev" data-slider>
-  <div class="wrap">
-    <h1 class="sr-only">Psychic and spiritual healer in Brooklyn, New York</h1>
-    <div class="sai-slider">{slide_html}
-      <button class="sai-arrow sai-arrow--prev" type="button" aria-label="Previous slide" data-dir="-1">{I_LEFT}</button>
-      <button class="sai-arrow sai-arrow--next" type="button" aria-label="Next slide" data-dir="1">{I_RIGHT}</button>
-      <div class="sai-dots">{dots}</div>
+<section class="sai-hero" aria-label="Jaydev">
+  <div class="wrap"><div class="sai-hero__grid">
+    <div class="sai-hero__text">
+      <p class="sai-hero__kicker">Psychic · Astrologer · Spiritual healer</p>
+      <h1 class="sai-hero__title">Psychic &amp; spiritual<br><span>guidance</span><br>when you need it most</h1>
+      <p class="sai-hero__lead">For over 30 years {e(NAME)} has helped people with love, family, bad luck and negative energy &mdash; in person in Brooklyn, or by WhatsApp and phone anywhere in the world.</p>
+      <div class="sai-hero__cta">
+        <a class="sai-btn sai-btn--wa" href="{e(wa(HELLO))}">{I_WA} Book a reading</a>
+        <a class="sai-btn sai-btn--ghost" href="tel:{TEL}">{I_TEL} {PHONE}</a>
+      </div>
+      <p class="sai-hero__trust">{I_LOCK} Available 24/7 · 100% private &amp; confidential</p>
     </div>
-  </div>
+    <div class="sai-hero__art">{img('rama-sita.jpg', hero_alt, pos='50% 20%')}</div>
+  </div></div>
 </section>'''
 
     posters = [
