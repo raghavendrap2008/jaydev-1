@@ -55,6 +55,12 @@ html { overflow-x: clip; }
 .sai-btns { display: flex; flex-wrap: wrap; gap: 14px; margin-block: 24px; }
 
 /* 1. banner slider */
+.sai-stats { background: var(--maroon-2); border-block: 1px solid rgb(255 201 74 / .25); padding-block: clamp(22px, 3vw, 34px); }
+.sai-stats__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(8px, 3vw, 40px); align-items: center; }
+.sai-stat { text-align: center; }
+.sai-stat + .sai-stat { border-left: 1px solid rgb(255 201 74 / .22); }
+.sai-stat b { display: block; font: 800 clamp(30px, 5vw, 52px)/1 "Playfair Display", serif; background: linear-gradient(100deg, #ffe7a3, var(--gold) 45%, var(--saffron)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sai-stat span { display: block; margin-top: 8px; color: var(--cream); font-size: clamp(11px, 1.3vw, 15px); letter-spacing: .06em; text-transform: uppercase; opacity: .82; }
 .sai-hero { background: var(--maroon); padding-block: 16px 8px; }
 .sai-slider { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 7; min-height: 420px;
   background: radial-gradient(60% 90% at 85% 50%, #ffb03a, transparent 70%), linear-gradient(110deg, #1e2d63 0%, #3454c4 45%, #ff8a1a 100%);
