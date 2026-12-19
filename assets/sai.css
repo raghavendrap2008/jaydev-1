@@ -10,10 +10,10 @@ body { background: var(--maroon); }
 /* scroll-reveal entrances park elements at translateX(48px); clip the scroller so they don't add sideways scroll */
 html { overflow-x: clip; }
 .sai-title, .sai-why h2, .sai-strip h2, .sai-world h2, .sai-banner h2, .sai-poster h3, .sai-slide__t, .sai-script, .sai-slide__name, .sai-wacard__name, .sai-wacard__big {
-  font-family: "Yatra One", "Playfair Display", serif; font-weight: 400; letter-spacing: 0; }
+  font-family: "Playfair Display", Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
 
 /* top strip */
-.sai-top { background: linear-gradient(90deg, #ff9f1c, #ffd36b 50%, #ff9f1c); color: var(--maroon); font-weight: 700; font-size: 15px; }
+.sai-top { background: linear-gradient(90deg, #0b1330, #141d44 50%, #0b1330); color: var(--gold); font-weight: 600; font-size: 13.5px; letter-spacing: .02em; border-bottom: 1px solid rgb(255 201 74 / .16); }
 .sai-top__in { display: flex; justify-content: space-around; gap: 16px; min-height: 40px; align-items: center; }
 .sai-top a { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
 .sai-top svg { width: 18px; height: 18px; }
