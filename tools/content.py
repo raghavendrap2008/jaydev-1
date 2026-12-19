@@ -7,7 +7,7 @@ TEL = '+19292825458'
 WA = 'https://wa.me/19292825458?text='
 EMAIL = 'hello@example.com'
 AREA = 'Brooklyn, New York'
-SITE = 'https://raghavendrap2008.github.io/jaydev-1'
+SITE = 'https://masterjaydev.com'
 
 GROUPS = [
  ('protect', 'Removal & protection'),
