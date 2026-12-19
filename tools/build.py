@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '20'               # bump to refresh cached css/js
+V = '21'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -123,7 +123,17 @@ def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
   <a href="{e(wa(HELLO))}">{I_WA}<span>WhatsApp {PHONE}</span></a>
 </div></div>
 {nav()}
-<main id="top">'''
+<main id="top">{ticker()}'''
+
+def ticker():
+    want = ['Black magic removal', 'Love problem solution', 'Get your ex love back', 'Evil eye removal',
+            'Evil spirit removal', 'Bad luck removal', 'Bad dreams and nightmares', 'Psychic reading',
+            'Horoscope reading', 'Spiritual healing', 'Husband and wife problems', 'Breakup and relationship problems',
+            'Divorce and separation issues', 'Family problems', 'Business problems', 'Vastu for home and office']
+    by = {x['name']: x for x in S}
+    picks = [by[n] for n in want if n in by]
+    items = ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a><span class="sai-ticker__sep" aria-hidden="true">✦</span>' for s in picks)
+    return f'<div class="sai-ticker" aria-label="Services offered"><div class="sai-ticker__track">{items}{items}</div></div>'
 
 def nav():
     cols = ''.join(f'<div class="menu-col span-3"><p class="t-label">{e(g)}</p>'

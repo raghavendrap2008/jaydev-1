@@ -64,6 +64,14 @@ html { overflow-x: clip; }
 @media (max-width: 720px) { .sai-stats__row { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; } .sai-stat:nth-child(3n+1) { border-left: none; } }
 @media (max-width: 420px) { .sai-stats__row { grid-template-columns: repeat(2, 1fr); } .sai-stat:nth-child(3n+1) { border-left: 1px solid rgb(255 201 74 / .22); } .sai-stat:nth-child(2n+1) { border-left: none; } }
 .sai-hero { background: var(--maroon); padding-block: 16px 8px; }
+.sai-ticker { position: fixed; left: 0; right: 0; top: calc(var(--strip) + var(--nav)); z-index: 49; height: var(--tick); display: flex; align-items: center; background: var(--maroon-2); border-bottom: 1px solid rgb(255 201 74 / .22); overflow: hidden; }
+.sai-ticker__track { display: inline-flex; align-items: center; white-space: nowrap; will-change: transform; animation: sai-ticker 48s linear infinite; }
+.sai-ticker:hover .sai-ticker__track { animation-play-state: paused; }
+.sai-ticker a { color: var(--cream); font-weight: 600; font-size: 14px; text-decoration: none; padding-inline: 2px; }
+.sai-ticker a:hover { color: var(--gold); }
+.sai-ticker__sep { color: var(--gold); margin-inline: 14px; font-size: 10px; opacity: .85; }
+@keyframes sai-ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .sai-ticker__track { animation: none; white-space: normal; } }
 .sai-eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: clamp(11px, 1.2vw, 14px); font-weight: 700; margin-bottom: 8px; color: var(--maroon); opacity: .72; }
 .sai-eyebrow--gold { color: var(--gold); opacity: .9; }
 .sai-quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.5vw, 28px); margin-top: 8px; }
@@ -320,10 +328,10 @@ html { overflow-x: clip; }
 }
 
 /* ---- fitting the kit: the strip sits above the fixed menu, and the home sections size to their content ---- */
-:root { --strip: 40px; }
+:root { --strip: 40px; --tick: 42px; }
 .sai-top { position: fixed; inset: 0 0 auto 0; z-index: 51; height: var(--strip); }
 .nav { top: var(--strip); }
-main { padding-top: var(--strip); }
+main { padding-top: calc(var(--strip) + var(--tick)); }
 main > section[class*="sai-"][class] { height: auto; min-height: 0; padding: var(--sai-pt, 0px) 0 var(--sai-pb, var(--sai-pt, 0px)); display: block; }
 main > section[class*="sai-"][class] > .wrap { height: auto; display: block; }
 .sai-sec { --sai-pt: clamp(56px, 7vw, 96px); }
