@@ -17,10 +17,10 @@ def home_v2(g):
     orn = '<span class="sai-orn" aria-hidden="true"></span>'
 
     gal_slugs = ['black-magic-removal', 'love-problem-solution', 'psychic-reading', 'get-your-ex-love-back', 'evil-eye-removal', 'spiritual-healing']
-    gal = ''.join(
-        f'<a class="sai-hgal__item" href="{k}.html"><div class="sai-hgal__img">{img(by[k]["img"], e(by[k]["name"]), pos=by[k].get("img_pos"))}</div>'
-        f'<span class="sai-hgal__name">{e(by[k].get("short") or by[k]["name"])}</span></a>'
-        for k in gal_slugs if k in by)
+    shots = ''.join(
+        f'<figure class="sai-shot" style="--i:{i}"><div class="sai-shot__img">{img(by[k]["img"], e(by[k]["name"]), pos=by[k].get("img_pos"))}</div>'
+        f'<figcaption><span>{e(by[k].get("short") or by[k]["name"])}</span></figcaption></figure>'
+        for i, k in enumerate(gal_slugs) if k in by)
     hero_html = f'''
 <section class="sai-hero" aria-label="Jaydev">
   <div class="wrap"><div class="sai-hero__grid">
@@ -34,7 +34,7 @@ def home_v2(g):
       </div>
       <p class="sai-hero__trust">{I_LOCK} Available 24/7 · 100% private &amp; confidential</p>
     </div>
-    <div class="sai-hero__gal" aria-label="Featured services"><div class="sai-hgal__track">{gal}{gal}</div></div>
+    <div class="sai-hero__show" aria-label="Featured services">{shots}<span class="sai-hero__glow" aria-hidden="true"></span></div>
   </div></div>
 </section>'''
 
