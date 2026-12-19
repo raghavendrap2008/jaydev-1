@@ -16,7 +16,11 @@ def home_v2(g):
             f'<span><b>{PHONE}</b><small>Call today</small></span></a>')
     orn = '<span class="sai-orn" aria-hidden="true"></span>'
 
-    hero_alt = 'Rama and Sita together in a painting of gold'
+    gal_slugs = ['black-magic-removal', 'love-problem-solution', 'psychic-reading', 'get-your-ex-love-back', 'evil-eye-removal', 'spiritual-healing']
+    gal = ''.join(
+        f'<a class="sai-hgal__item" href="{k}.html"><div class="sai-hgal__img">{img(by[k]["img"], e(by[k]["name"]), pos=by[k].get("img_pos"))}</div>'
+        f'<span class="sai-hgal__name">{e(by[k].get("short") or by[k]["name"])}</span></a>'
+        for k in gal_slugs if k in by)
     hero_html = f'''
 <section class="sai-hero" aria-label="Jaydev">
   <div class="wrap"><div class="sai-hero__grid">
@@ -30,7 +34,7 @@ def home_v2(g):
       </div>
       <p class="sai-hero__trust">{I_LOCK} Available 24/7 · 100% private &amp; confidential</p>
     </div>
-    <div class="sai-hero__art">{img('rama-sita.jpg', hero_alt, pos='50% 20%')}</div>
+    <div class="sai-hero__gal" aria-label="Featured services"><div class="sai-hgal__track">{gal}{gal}</div></div>
   </div></div>
 </section>'''
 
