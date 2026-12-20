@@ -459,7 +459,8 @@ def write(path, s):
     with open(os.path.join(ROOT, path), 'w') as f: f.write(s)
 
 from home_v2 import home_v2
-write('index.html', home_v2(globals()))
+# index.html is a hand-crafted bespoke home page (Kintsugi light theme); kept out of the generator.
+# write('index.html', home_v2(globals()))
 for s in S: write(f'{s["slug"]}.html', service(s))
 write('prayers.html', prayers())
 write('404.html', not_found())
