@@ -6,7 +6,13 @@
   --wa: #1fa855;
   /*SVGVARS*/
 }
-body { background: var(--maroon); }
+body { background: linear-gradient(180deg, #060c22, #0a1230 45%, #0b1533); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(1100px 650px at 82% 4%, rgb(70 100 210 / .20), transparent 62%),
+    radial-gradient(900px 620px at 6% 28%, rgb(118 72 205 / .14), transparent 60%),
+    radial-gradient(1000px 760px at 55% 98%, rgb(40 85 185 / .20), transparent 60%),
+    var(--stars) 0 0 / 420px 420px repeat; }
 /* scroll-reveal entrances park elements at translateX(48px); clip the scroller so they don't add sideways scroll */
 html { overflow-x: clip; }
 .sai-title, .sai-why h2, .sai-strip h2, .sai-world h2, .sai-banner h2, .sai-poster h3, .sai-slide__t, .sai-script, .sai-slide__name, .sai-wacard__name, .sai-wacard__big {
@@ -23,9 +29,9 @@ html { overflow-x: clip; }
 /* grounds */
 .sai-sec { padding-block: clamp(56px, 7vw, 96px); }
 .sai-sec--tight { padding-block: clamp(36px, 5vw, 64px); }
-.sai-om { background: var(--om), radial-gradient(70% 60% at 50% 0%, #17204a, transparent 70%), var(--maroon); background-size: 84px 84px, auto, auto; color: var(--cream); }
-.sai-saffron { background: radial-gradient(70% 100% at 50% 0%, rgb(241 198 76 / .10), transparent 60%), linear-gradient(170deg, #141d44, #0c1430 55%, #0a1026); color: var(--cream); border-block: 1px solid rgb(241 198 76 / .18); }
-.sai-sec:not(.sai-om):not(.sai-saffron) { background: var(--maroon-2); color: var(--cream); }
+.sai-om { background: var(--om), radial-gradient(70% 60% at 50% 0%, rgb(23 32 74 / .55), transparent 70%), rgb(8 12 32 / .40); background-size: 84px 84px, auto, auto; color: var(--cream); }
+.sai-saffron { background: radial-gradient(70% 100% at 50% 0%, rgb(241 198 76 / .12), transparent 60%), linear-gradient(170deg, rgb(20 29 68 / .5), rgb(12 20 48 / .5) 55%, rgb(10 16 38 / .55)); color: var(--cream); border-block: 1px solid rgb(241 198 76 / .18); }
+.sai-sec:not(.sai-om):not(.sai-saffron) { background: rgb(16 24 56 / .45); color: var(--cream); }
 
 /* titles and the ornament under them */
 .sai-head { text-align: center; max-width: 760px; margin: 0 auto clamp(28px, 4vw, 48px); }
@@ -64,7 +70,7 @@ html { overflow-x: clip; }
 .sai-stat span { display: block; margin-top: 8px; color: var(--cream); font-size: clamp(10px, 1.1vw, 14px); letter-spacing: .05em; text-transform: uppercase; opacity: .82; }
 @media (max-width: 720px) { .sai-stats__row { grid-template-columns: repeat(3, 1fr); gap: 18px 10px; } .sai-stat:nth-child(3n+1) { border-left: none; } }
 @media (max-width: 420px) { .sai-stats__row { grid-template-columns: repeat(2, 1fr); } .sai-stat:nth-child(3n+1) { border-left: 1px solid rgb(241 198 76 / .22); } .sai-stat:nth-child(2n+1) { border-left: none; } }
-.sai-hero { background: radial-gradient(60% 55% at 82% 12%, rgb(241 198 76 / .14), transparent 55%), radial-gradient(55% 45% at 2% 85%, rgb(32 64 154 / .30), transparent 60%), var(--maroon); padding-block: 16px 8px; }
+.sai-hero { background: radial-gradient(60% 55% at 82% 12%, rgb(241 198 76 / .14), transparent 55%), radial-gradient(55% 45% at 2% 85%, rgb(32 64 154 / .30), transparent 60%), transparent; padding-block: 16px 8px; }
 .sai-ticker { position: fixed; left: 0; right: 0; top: calc(var(--strip) + var(--nav)); z-index: 49; height: var(--tick); display: flex; align-items: center; background: var(--maroon-2); border-bottom: 1px solid rgb(241 198 76 / .22); overflow: hidden; }
 .sai-ticker__track { display: inline-flex; align-items: center; white-space: nowrap; will-change: transform; animation: sai-ticker 48s linear infinite; }
 .sai-ticker:hover .sai-ticker__track { animation-play-state: paused; }
@@ -155,7 +161,7 @@ html { overflow-x: clip; }
 @media (max-width: 899px) { .sai-about { grid-template-columns: 1fr; } .sai-about__art { max-width: 380px; margin-inline: auto; padding: 20px; } }
 
 /* 3. saffron wave with poster cards */
-.sai-wave { position: relative; background: linear-gradient(160deg, #ffbe3d, #ec9f2e 50%, #f27a0c); padding-block: clamp(80px, 9vw, 120px); }
+.sai-wave { position: relative; background: radial-gradient(70% 90% at 50% 8%, rgb(241 198 76 / .08), transparent 55%), rgb(9 14 36 / .5); padding-block: clamp(80px, 9vw, 120px); }
 .sai-wave::before, .sai-wave::after { content: ""; position: absolute; left: 0; right: 0; height: 60px; background-size: 100% 100%; }
 .sai-wave::before { top: -1px; background-image: var(--wave-top); } .sai-wave::after { bottom: -1px; background-image: var(--wave-bot); }
 .sai-posters { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
@@ -185,15 +191,15 @@ html { overflow-x: clip; }
 .sai-ask { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 5vw, 64px); align-items: start; }
 .sai-title--left { text-align: left; }
 .sai-ask__text p { font-size: 17.5px; line-height: 1.75; color: var(--rose); margin-top: 18px; }
-.sai-form { display: grid; gap: 14px; padding: clamp(22px, 3vw, 32px); border-radius: 22px; background: linear-gradient(160deg, #ffc24a, #ec9f2e 60%, #f27a0c); color: var(--maroon);
-  box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7), 0 0 0 1px rgb(255 255 255 / .3) inset; }
+.sai-form { display: grid; gap: 14px; padding: clamp(22px, 3vw, 32px); border-radius: 22px; background: radial-gradient(90% 60% at 50% 0%, rgb(32 64 154 / .3), transparent 60%), rgb(10 16 40 / .6); color: var(--cream);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / .7), 0 0 0 1px rgb(241 198 76 / .3) inset; }
 .sai-form h3 { text-align: center; font: 700 22px/1.2 "Playfair Display", serif; }
 .sai-form label { display: grid; gap: 6px; font-size: 14px; font-weight: 700; }
 .sai-form input, .sai-form textarea { width: 100%; border: 0; border-radius: 12px; padding: 12px 14px; font: inherit; font-weight: 400; font-size: 16px; color: var(--maroon);
   background: #ffe2a6; box-shadow: inset 0 0 0 1px rgb(10 18 48 / .25); }
 .sai-form input:focus, .sai-form textarea:focus { outline: 3px solid var(--maroon); outline-offset: 1px; }
 .sai-form .sai-btn { width: 100%; }
-.sai-form__note { font-size: 13px; text-align: center; color: #0f1a44; }
+.sai-form__note { font-size: 13px; text-align: center; color: rgb(205 216 240 / .75); }
 @media (max-width: 899px) { .sai-ask { grid-template-columns: 1fr; } }
 
 /* 5. contact strip */

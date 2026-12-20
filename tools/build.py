@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '25'               # bump to refresh cached css/js
+V = '26'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -486,6 +486,16 @@ def sai_css():
     wt = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#0a1230" d="M0 0h1440v34c-180 38-360 46-540 20S540 4 360 18 120 70 0 56z"/></svg>'
     wb = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 80" preserveAspectRatio="none"><path fill="#0a1230" d="M0 80h1440V40c-200-36-420-30-620 0S360 76 180 58 40 30 0 36z"/></svg>'
     u = lambda x: 'url("data:image/svg+xml,' + _q(x) + '")'
+    _rnd = __import__('random'); _rnd.seed(13)
+    def _stars(n, cols):
+        out = []
+        for _ in range(n):
+            c, o = _rnd.choice(cols)
+            out.append(f'<circle cx="{_rnd.uniform(0, 420):.1f}" cy="{_rnd.uniform(0, 420):.1f}" r="{_rnd.choice([0.5, 0.6, 0.7, 0.9, 1.1, 1.3])}" fill="{c}" fill-opacity="{o}"/>')
+        return ''.join(out)
+    stars = ('<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420" viewBox="0 0 420 420">'
+             + _stars(84, [('#ffffff', .9), ('#ffffff', .55), ('#ffffff', .3), ('#cdd8f0', .5)])
+             + _stars(16, [('#f1c64c', .85), ('#f1c64c', .5)]) + '</svg>')
     src = open(os.path.join(ROOT, 'assets/sai.src.css')).read()
-    write('assets/sai.css', src.replace('/*SVGVARS*/', f'--om: {u(pat)}; --scallop: {u(sc)}; --wave-top: {u(wt)}; --wave-bot: {u(wb)};'))
+    write('assets/sai.css', src.replace('/*SVGVARS*/', f'--om: {u(pat)}; --scallop: {u(sc)}; --wave-top: {u(wt)}; --wave-bot: {u(wb)}; --stars: {u(stars)};'))
 sai_css()
