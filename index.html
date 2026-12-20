@@ -44,7 +44,7 @@ a{color:inherit;text-decoration:none}
 .btn--ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
 .btn svg{width:17px;height:17px}
 
-.nav{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
+.nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s,box-shadow .4s,padding .4s;padding:22px 0}
 .nav.is-stuck{background:rgba(243,239,230,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:14px 0}
 .nav__in{display:flex;align-items:center;justify-content:space-between;gap:24px}
 .logo{font:600 24px/1 var(--f-serif);letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:center;gap:12px}
@@ -57,7 +57,16 @@ a{color:inherit;text-decoration:none}
 .nav__cta:hover{background:var(--ink);color:var(--paper)}
 .nav__burger{display:none;width:30px;height:20px;position:relative;cursor:pointer}
 .nav__burger span{position:absolute;left:0;right:0;height:1.6px;background:var(--ink)}
+.nav__burger span{transition:transform .35s var(--ease),opacity .35s,top .35s}
 .nav__burger span:nth-child(1){top:2px}.nav__burger span:nth-child(2){top:9px}.nav__burger span:nth-child(3){top:16px}
+.nav__burger.x span:nth-child(1){top:9px;transform:rotate(45deg)}
+.nav__burger.x span:nth-child(2){opacity:0}
+.nav__burger.x span:nth-child(3){top:9px;transform:rotate(-45deg)}
+.mnav{position:fixed;inset:0;z-index:55;background:rgba(243,239,230,.97);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility .4s}
+.mnav.open{opacity:1;visibility:visible}
+.mnav a{font:500 clamp(30px,9vw,42px)/1.15 var(--f-serif);color:var(--ink);padding:9px 20px}
+.mnav a.m-sm{font-family:var(--f-sans);font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-top:14px;padding:6px 20px}
+body.menu-open{overflow:hidden}
 
 .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .reveal.in{opacity:1;transform:none}
@@ -141,7 +150,7 @@ a{color:inherit;text-decoration:none}
 .vow span{font:500 12px/1 var(--f-sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
 
 .cta{position:relative;text-align:center;color:var(--paper);border-radius:4px;overflow:hidden;padding:clamp(60px,9vw,120px) var(--pad)}
-.cta__bg{position:absolute;inset:0;z-index:0}
+.cta>.cta__bg{position:absolute;inset:0;z-index:0}
 .cta__bg img{width:100%;height:100%;object-fit:cover}
 .cta__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.72),rgba(18,16,14,.82))}
 .cta>*{position:relative;z-index:1}
@@ -202,6 +211,14 @@ a{color:inherit;text-decoration:none}
     <div class="nav__burger" id="burger" aria-label="Menu" role="button" tabindex="0"><span></span><span></span><span></span></div>
   </div>
 </header>
+<nav class="mnav" id="mnav" aria-label="Mobile menu">
+  <a href="#philosophy">Philosophy</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
+  <a href="areas.html">Locations</a>
+  <a class="m-sm" href="#contact">Book a reading</a>
+  <a class="m-sm" href="tel:+19292825458">+1 929-282-5458</a>
+</nav>
 
 <main id="top">
 <section class="hero" id="home">
@@ -384,8 +401,14 @@ a{color:inherit;text-decoration:none}
   var frame=document.querySelector('.hero .frame img');
   addEventListener('scroll',function(){if(frame&&scrollY<900)frame.style.transform='translateY('+(scrollY*0.04)+'px)';},{passive:true});
 
-  var burger=document.getElementById('burger');
-  if(burger)burger.addEventListener('click',function(){location.hash='#contact';});
+  var burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
+  function setMenu(open){document.body.classList.toggle('menu-open',open);mnav.classList.toggle('open',open);burger.classList.toggle('x',open);burger.setAttribute('aria-expanded',open);}
+  if(burger){
+    burger.addEventListener('click',function(){setMenu(!mnav.classList.contains('open'));});
+    burger.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setMenu(!mnav.classList.contains('open'));}});
+    mnav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+    addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false);});
+  }
 })();
 </script>
 </body>
