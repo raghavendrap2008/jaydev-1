@@ -4,9 +4,9 @@
   --line: rgb(23 17 13 / .1); --red: #9e1b20; --red-2: #7a1218; --red-soft: #f6e6e3; --gold: #b4873a;
   --night: #140e0b; --night-2: #1f1612; --wa: #1fa855;
   --r: 22px; --r-sm: 14px; --nav: 64px; --wrap: 1200px; --pad: clamp(20px, 4vw, 40px);
-  --f-head: "Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --f-serif: "Instrument Serif", Georgia, serif;
+  --f-head: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-serif: "Cormorant Garamond", Georgia, serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }

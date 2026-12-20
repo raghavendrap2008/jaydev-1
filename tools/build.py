@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '26'               # bump to refresh cached css/js
+V = '27'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -90,22 +90,22 @@ def head(title, desc, path, og='share.jpg', ld=(), moments=(), noindex=False):
 <meta name="page-type" content="service">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500..800;1,500..800&family=Instrument+Sans:wdth,wght@75..100,400..600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="kit/system.css?v={V}">
 <link rel="stylesheet" href="kit/ui/cards.css?v={V}">
 <link rel="stylesheet" href="kit/motion/motion.css?v={V}">
 <link rel="stylesheet" href="kit/layout/layout.css?v={V}">
 <style>
 :root {{
-  --p-bg: #111a3e; --p-surface: #1a2550; --p-ink: #fff1e2; --p-muted: #cdd8f0;
-  --p-accent: #f1c64c; --p-accent-ink: #0a1230; --p-action: #f1c64c; --p-action-ink: #0a1230;
-  --p-inv-bg: #f4a118; --p-inv-surface: #f8b739; --p-inv-ink: #0a1230; --p-inv-muted: #33406b;
-  --p-inv-accent: #20409a; --p-inv-accent-ink: #fff1e2; --p-inv-action: #20409a; --p-inv-action-ink: #fff1e2;
-  --font-display: "Playfair Display", Georgia, serif;
-  --font-text: "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 600;
-  --display-tracking: -0.015em;
-  --display-tracking-xl: -0.02em;
+  --p-bg: #f3efe6; --p-surface: #faf8f2; --p-ink: #1b1b1f; --p-muted: #6a6770;
+  --p-accent: #b08641; --p-accent-ink: #fffdf8; --p-action: #1b1b1f; --p-action-ink: #faf8f2;
+  --p-inv-bg: #1b1b1f; --p-inv-surface: #26242a; --p-inv-ink: #faf8f2; --p-inv-muted: #b8b3ad;
+  --p-inv-accent: #e3cd96; --p-inv-accent-ink: #1b1b1f; --p-inv-action: #e3cd96; --p-inv-action-ink: #1b1b1f;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-text: "Jost", system-ui, sans-serif;
+  --display-weight: 500;
+  --display-tracking: -0.01em;
+  --display-tracking-xl: -0.015em;
   --ly-scale: 1.12;
 }}
 </style>
