@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from content import *
 
 e = html.escape
-V = '27'               # bump to refresh cached css/js
+V = '28'               # bump to refresh cached css/js
 CANONICAL = True
 SIZES = {f: Image.open(os.path.join(ROOT, 'assets/img', f)).size for f in os.listdir(os.path.join(ROOT, 'assets/img'))}
 
@@ -136,7 +136,9 @@ def ticker():
     return f'<div class="sai-ticker" aria-label="Services offered"><div class="sai-ticker__track">{items}{items}</div></div>'
 
 def nav():
-    cols = ''.join(f'<div class="menu-col span-3"><p class="t-label">{e(g)}</p>'
+    pop_col = ('<div class="menu-col menu-col--pop"><p class="t-label">Popular services</p>'
+               + ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in POPULAR) + '</div>')
+    cols = pop_col + ''.join(f'<div class="menu-col"><p class="t-label">{e(g)}</p>'
                    + ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in S if s['group'] == k) + '</div>'
                    for k, g in GROUPS)
     slug = {x['place']: x['slug'] for x in L + STATES}
@@ -148,7 +150,8 @@ def nav():
             f'<div class="menu-col span-3"><p class="t-label">Countries</p>{"".join(f"<a href=\"{COUNTRY_SLUG[c]}.html\">{e(c)}</a>" for c in COUNTRIES[:7])}<a href="areas.html#countries">All countries</a></div>')
     # phone: one tap opens a list of groups (or countries), a second tap opens its services (or states)
     acc = lambda title, body: f'<details class="mp"><summary>{e(title)}{CHEV}</summary><div class="mp__list">{body}</div></details>'
-    svc_p = ''.join(acc(g, ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in S if s['group'] == k)) for k, g in GROUPS)
+    svc_p = (acc('Popular services', ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in POPULAR))
+             + ''.join(acc(g, ''.join(f'<a href="{s["slug"]}.html">{e(s["name"])}</a>' for s in S if s['group'] == k)) for k, g in GROUPS))
     cp = {x['place']: x for x in COUNTRY_PAGES}
     def country(c):
         x = cp[c]
@@ -168,7 +171,7 @@ def nav():
       <div class="nav__item"><a class="nav__link" href="index.html#about">About</a></div>
       <div class="nav__item">
         <a class="nav__link" href="index.html#services">Services {CHEV}</a>
-        <div class="nav__menu"><div class="wrap grid menu-desk">{cols}</div><div class="menu-phone">{svc_p}</div></div>
+        <div class="nav__menu"><div class="wrap menu-desk menu-desk--5">{cols}</div><div class="menu-phone">{svc_p}</div></div>
       </div>
       <div class="nav__item"><a class="nav__link" href="prayers.html">Prayers</a></div>
       <div class="nav__item nav__item--m"><a class="nav__link" href="#contact">Booking</a></div>

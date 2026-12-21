@@ -74,6 +74,9 @@ body.menu-open{overflow:hidden}
 .drop:hover .drop__t svg{transform:rotate(180deg)}
 .mega{position:fixed;left:50%;top:60px;transform:translateX(-50%) translateY(10px);width:min(1120px,94vw);background:rgba(250,248,242,.985);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:5px;box-shadow:0 36px 80px -34px rgba(27,27,31,.42);padding:30px 36px 32px;display:grid;grid-template-columns:repeat(4,1fr);gap:4px 30px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .32s var(--ease),transform .32s var(--ease);z-index:59}
 .mega::before{content:"";position:absolute;left:0;right:0;top:-26px;height:26px}
+.mega--5{grid-template-columns:repeat(5,1fr);width:min(1240px,95vw)}
+.mega__col--pop{border-right:1px solid var(--line);padding-right:22px;margin-right:-2px}
+.mega__col--pop p{color:var(--gold)}
 .nav.is-stuck .mega{top:52px}
 .drop:hover .mega,.mega:hover{opacity:1;visibility:visible;pointer-events:auto;transform:translateX(-50%) translateY(0)}
 .mega__col p{font:600 11px/1 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 10px;padding:0}
@@ -99,7 +102,7 @@ body.menu-open{overflow:hidden}
 .hero.in .line-rise>span{transform:none}
 .hero.in .line-rise:nth-child(3)>span{transition-delay:.12s}
 
-.hero{position:relative;padding-top:168px;padding-bottom:clamp(60px,9vw,120px)}
+.hero{position:relative;padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(60px,9vw,120px)}
 .hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,5vw,80px);align-items:center}
 .hero h1{font:500 clamp(46px,7.2vw,104px)/0.98 var(--f-serif);letter-spacing:-.01em;margin:22px 0 0}
 .hero h1 em{font-style:italic;color:var(--gold)}
@@ -119,7 +122,7 @@ body.menu-open{overflow:hidden}
 .frame__tick.tl{top:14px;left:14px;border-right:0;border-bottom:0}.frame__tick.tr{top:14px;right:14px;border-left:0;border-bottom:0}
 .frame__tick.bl{bottom:14px;left:14px;border-right:0;border-top:0}.frame__tick.br{bottom:14px;right:14px;border-left:0;border-top:0}
 
-.strip{border-block:1px solid var(--line);overflow:hidden;background:rgba(236,230,216,.5)}
+.strip{margin-top:76px;border-block:1px solid var(--line);overflow:hidden;background:rgba(236,230,216,.5)}
 .strip__t{display:inline-flex;align-items:center;white-space:nowrap;padding:16px 0;animation:marq 34s linear infinite}
 .strip__t:hover{animation-play-state:paused}
 .strip__t a{font:500 15px/1 var(--f-sans);letter-spacing:.06em;color:var(--ink-2);padding-inline:4px;transition:color .3s}
@@ -197,7 +200,8 @@ body.menu-open{overflow:hidden}
 .fab svg{width:26px;height:26px}
 
 @media(max-width:1000px){
-  .hero{padding-top:118px}
+  .hero{padding-top:34px}
+  .strip{margin-top:70px}
   .hero__grid,.about{grid-template-columns:1fr}
   .hero__grid .frame{order:-1;aspect-ratio:16/11;max-height:52vh}
   .hero h1{margin-top:20px}.hero__sub{margin:20px 0 28px}
@@ -209,7 +213,8 @@ body.menu-open{overflow:hidden}
 }
 @media(max-width:620px){
   .nav__links,.nav__cta{display:none}.nav__burger{display:block}
-  .hero{padding-top:92px;padding-bottom:44px}
+  .hero{padding-top:24px;padding-bottom:44px}
+  .strip{margin-top:62px}
   .hero__grid{gap:22px}
   .hero__grid .frame{max-height:44vh}
   .hero h1{margin-top:16px}.hero__sub{margin:16px 0 24px}
@@ -235,7 +240,7 @@ body.menu-open{overflow:hidden}
       <a href="#philosophy">Philosophy</a>
       <div class="drop">
         <a class="drop__t" href="#services">Services <svg viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-        <div class="mega"><div class="mega__col"><p>Removal &amp; protection</p><a href="black-magic-removal.html">Black magic removal</a><a href="evil-eye-removal.html">Evil eye removal</a><a href="evil-spirit-removal.html">Evil spirit removal</a><a href="bad-luck-removal.html">Bad luck removal</a><a href="generational-curse.html">Generational curse removal</a><a href="blockages-removal.html">Blockages removal</a><a href="bad-dreams.html">Bad dreams and nightmares</a><a href="addiction-problems.html">Drinking and addiction problems</a></div><div class="mega__col"><p>Love &amp; relationships</p><a href="love-problem-solution.html">Love problem solution</a><a href="get-your-ex-love-back.html">Get your ex love back</a><a href="breakup-relationship-problems.html">Breakup and relationship problems</a><a href="husband-wife-problems.html">Husband and wife problems</a><a href="marriage-timing.html">Marriage timing</a><a href="divorce-separation.html">Divorce and separation issues</a><a href="kundli-matching.html">Marriage compatibility</a><a href="family-problems.html">Family problems</a></div><div class="mega__col"><p>Readings &amp; healing</p><a href="psychic-reading.html">Psychic reading</a><a href="tarot-reading.html">Tarot reading</a><a href="palm-reading.html">Palm reading</a><a href="face-reading.html">Face reading</a><a href="horoscope-reading.html">Horoscope reading</a><a href="spiritual-healing.html">Spiritual healing</a><a href="puja-prayers.html">Spiritual prayers and rituals</a></div><div class="mega__col"><p>Career, money &amp; home</p><a href="career-problems.html">Career problems</a><a href="business-problems.html">Business problems</a><a href="work-problems.html">Workplace problems</a><a href="property-problems.html">Property and land disputes</a><a href="vastu.html">Vastu for home and office</a></div></div>
+        <div class="mega mega--5"><div class="mega__col mega__col--pop"><p>Popular services</p><a href="black-magic-removal.html">Black magic removal</a><a href="evil-eye-removal.html">Evil eye removal</a><a href="bad-luck-removal.html">Bad luck removal</a><a href="love-problem-solution.html">Love problem solution</a><a href="get-your-ex-love-back.html">Get your ex love back</a><a href="husband-wife-problems.html">Husband and wife problems</a><a href="psychic-reading.html">Psychic reading</a><a href="spiritual-healing.html">Spiritual healing</a></div><div class="mega__col"><p>Removal &amp; protection</p><a href="black-magic-removal.html">Black magic removal</a><a href="evil-eye-removal.html">Evil eye removal</a><a href="evil-spirit-removal.html">Evil spirit removal</a><a href="bad-luck-removal.html">Bad luck removal</a><a href="generational-curse.html">Generational curse removal</a><a href="blockages-removal.html">Blockages removal</a><a href="bad-dreams.html">Bad dreams and nightmares</a><a href="addiction-problems.html">Drinking and addiction problems</a></div><div class="mega__col"><p>Love &amp; relationships</p><a href="love-problem-solution.html">Love problem solution</a><a href="get-your-ex-love-back.html">Get your ex love back</a><a href="breakup-relationship-problems.html">Breakup and relationship problems</a><a href="husband-wife-problems.html">Husband and wife problems</a><a href="marriage-timing.html">Marriage timing</a><a href="divorce-separation.html">Divorce and separation issues</a><a href="kundli-matching.html">Marriage compatibility</a><a href="family-problems.html">Family problems</a></div><div class="mega__col"><p>Readings &amp; healing</p><a href="psychic-reading.html">Psychic reading</a><a href="tarot-reading.html">Tarot reading</a><a href="palm-reading.html">Palm reading</a><a href="face-reading.html">Face reading</a><a href="horoscope-reading.html">Horoscope reading</a><a href="spiritual-healing.html">Spiritual healing</a><a href="puja-prayers.html">Spiritual prayers and rituals</a></div><div class="mega__col"><p>Career, money &amp; home</p><a href="career-problems.html">Career problems</a><a href="business-problems.html">Business problems</a><a href="work-problems.html">Workplace problems</a><a href="property-problems.html">Property and land disputes</a><a href="vastu.html">Vastu for home and office</a></div></div>
       </div>
       <a href="#about">About</a>
       <div class="drop">
@@ -249,7 +254,7 @@ body.menu-open{overflow:hidden}
 </header>
 <nav class="mnav" id="mnav" aria-label="Mobile menu">
   <a href="#philosophy">Philosophy</a>
-  <details class="m-acc"><summary>Services <svg viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="m-sub"><p class="m-lbl">Removal &amp; protection</p><a href="black-magic-removal.html">Black magic removal</a><a href="evil-eye-removal.html">Evil eye removal</a><a href="evil-spirit-removal.html">Evil spirit removal</a><a href="bad-luck-removal.html">Bad luck removal</a><a href="generational-curse.html">Generational curse removal</a><a href="blockages-removal.html">Blockages removal</a><a href="bad-dreams.html">Bad dreams and nightmares</a><a href="addiction-problems.html">Drinking and addiction problems</a><p class="m-lbl">Love &amp; relationships</p><a href="love-problem-solution.html">Love problem solution</a><a href="get-your-ex-love-back.html">Get your ex love back</a><a href="breakup-relationship-problems.html">Breakup and relationship problems</a><a href="husband-wife-problems.html">Husband and wife problems</a><a href="marriage-timing.html">Marriage timing</a><a href="divorce-separation.html">Divorce and separation issues</a><a href="kundli-matching.html">Marriage compatibility</a><a href="family-problems.html">Family problems</a><p class="m-lbl">Readings &amp; healing</p><a href="psychic-reading.html">Psychic reading</a><a href="tarot-reading.html">Tarot reading</a><a href="palm-reading.html">Palm reading</a><a href="face-reading.html">Face reading</a><a href="horoscope-reading.html">Horoscope reading</a><a href="spiritual-healing.html">Spiritual healing</a><a href="puja-prayers.html">Spiritual prayers and rituals</a><p class="m-lbl">Career, money &amp; home</p><a href="career-problems.html">Career problems</a><a href="business-problems.html">Business problems</a><a href="work-problems.html">Workplace problems</a><a href="property-problems.html">Property and land disputes</a><a href="vastu.html">Vastu for home and office</a></div></details>
+  <details class="m-acc"><summary>Services <svg viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="m-sub"><p class="m-lbl">Popular services</p><a href="black-magic-removal.html">Black magic removal</a><a href="evil-eye-removal.html">Evil eye removal</a><a href="bad-luck-removal.html">Bad luck removal</a><a href="love-problem-solution.html">Love problem solution</a><a href="get-your-ex-love-back.html">Get your ex love back</a><a href="husband-wife-problems.html">Husband and wife problems</a><a href="psychic-reading.html">Psychic reading</a><a href="spiritual-healing.html">Spiritual healing</a><p class="m-lbl">Removal &amp; protection</p><a href="black-magic-removal.html">Black magic removal</a><a href="evil-eye-removal.html">Evil eye removal</a><a href="evil-spirit-removal.html">Evil spirit removal</a><a href="bad-luck-removal.html">Bad luck removal</a><a href="generational-curse.html">Generational curse removal</a><a href="blockages-removal.html">Blockages removal</a><a href="bad-dreams.html">Bad dreams and nightmares</a><a href="addiction-problems.html">Drinking and addiction problems</a><p class="m-lbl">Love &amp; relationships</p><a href="love-problem-solution.html">Love problem solution</a><a href="get-your-ex-love-back.html">Get your ex love back</a><a href="breakup-relationship-problems.html">Breakup and relationship problems</a><a href="husband-wife-problems.html">Husband and wife problems</a><a href="marriage-timing.html">Marriage timing</a><a href="divorce-separation.html">Divorce and separation issues</a><a href="kundli-matching.html">Marriage compatibility</a><a href="family-problems.html">Family problems</a><p class="m-lbl">Readings &amp; healing</p><a href="psychic-reading.html">Psychic reading</a><a href="tarot-reading.html">Tarot reading</a><a href="palm-reading.html">Palm reading</a><a href="face-reading.html">Face reading</a><a href="horoscope-reading.html">Horoscope reading</a><a href="spiritual-healing.html">Spiritual healing</a><a href="puja-prayers.html">Spiritual prayers and rituals</a><p class="m-lbl">Career, money &amp; home</p><a href="career-problems.html">Career problems</a><a href="business-problems.html">Business problems</a><a href="work-problems.html">Workplace problems</a><a href="property-problems.html">Property and land disputes</a><a href="vastu.html">Vastu for home and office</a></div></details>
   <a href="#about">About</a>
   <details class="m-acc"><summary>Locations <svg viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="m-sub"><p class="m-lbl">New York area</p><a href="psychic-in-brooklyn.html">Brooklyn</a><a href="psychic-in-queens.html">Queens</a><a href="psychic-in-manhattan.html">Manhattan</a><a href="psychic-in-the-bronx.html">The Bronx</a><a href="psychic-in-staten-island.html">Staten Island</a><a href="psychic-in-long-island.html">Long Island</a><a href="psychic-in-new-jersey.html">New Jersey</a><p class="m-lbl">Popular states</p><a href="psychic-in-california.html">California</a><a href="psychic-in-texas.html">Texas</a><a href="psychic-in-florida.html">Florida</a><a href="psychic-in-new-york-state.html">New York State</a><a href="psychic-in-pennsylvania.html">Pennsylvania</a><a href="psychic-in-illinois.html">Illinois</a><a href="psychic-in-ohio.html">Ohio</a><a href="psychic-in-georgia.html">Georgia</a><a href="psychic-in-north-carolina.html">North Carolina</a><a href="psychic-in-michigan.html">Michigan</a><a href="areas.html#states">All 50 states</a><p class="m-lbl">Countries</p><a href="psychic-in-usa.html">United States</a><a href="psychic-in-canada.html">Canada</a><a href="psychic-in-united-kingdom.html">United Kingdom</a><a href="psychic-in-india.html">India</a><a href="psychic-in-australia.html">Australia</a><a href="psychic-in-united-arab-emirates.html">United Arab Emirates</a><a href="psychic-in-trinidad-and-tobago.html">Trinidad and Tobago</a><a href="psychic-in-guyana.html">Guyana</a><a href="areas.html#countries">All countries</a></div></details>
   <a class="m-sm" href="#contact">Book a reading</a>
@@ -257,6 +262,9 @@ body.menu-open{overflow:hidden}
 </nav>
 
 <main id="top">
+<div class="strip" aria-label="Services">
+  <div class="strip__t" id="strip"></div>
+</div>
 <section class="hero" id="home">
   <div class="wrap hero__grid">
     <div class="hero__text">
@@ -287,10 +295,6 @@ body.menu-open{overflow:hidden}
     </figure>
   </div>
 </section>
-
-<div class="strip" aria-label="Services">
-  <div class="strip__t" id="strip"></div>
-</div>
 
 <section class="sec philo reveal" id="philosophy">
   <div class="wrap">

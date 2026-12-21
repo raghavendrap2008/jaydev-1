@@ -99,6 +99,9 @@
 
 /* menus: columns on a computer, tap-to-open lists on a phone */
 .menu-phone { display: none; }
+.menu-desk--5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--s-6, 32px) var(--s-5); align-items: start; }
+.menu-col--pop { border-right: 1px solid var(--line); padding-right: var(--s-5); }
+.menu-col--pop > .t-label { color: var(--p-accent); }
 @media (max-width: 1023px) {
   .menu-desk { display: none !important; }
   .menu-phone { display: block; }
