@@ -150,9 +150,9 @@ body { background: radial-gradient(80% 50% at 50% 0%, #f6f2ea, transparent 70%) 
 
 /* hero: deep crimson shading, a soft gold light behind a gold-framed picture. No lines, no rays. */
 .hero--sun { position: relative; isolation: isolate; overflow: hidden; background:
-  radial-gradient(45% 60% at 76% 48%, rgb(255 170 60 / .42), transparent 72%),
-  radial-gradient(70% 90% at 0% 0%, rgb(224 204 140 / .35), transparent 65%),
-  linear-gradient(165deg, #faf8f2 0%, #efe9df 50%, #f3efe6 100%); }
+  radial-gradient(45% 60% at 76% 48%, rgb(255 170 60 / .30), transparent 72%),
+  radial-gradient(70% 90% at 0% 0%, rgb(224 204 140 / .26), transparent 65%),
+  linear-gradient(165deg, rgb(250 248 242 / .70) 0%, rgb(239 233 223 / .64) 50%, rgb(243 239 230 / .70) 100%); }
 .hero--sun::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; z-index: -1;
   background: linear-gradient(90deg, transparent, rgb(176 134 65 / .55), transparent); }
 .hero--sun h1 { color: #1b1b1f; text-shadow: 0 2px 40px rgb(243 239 230 / .45); }

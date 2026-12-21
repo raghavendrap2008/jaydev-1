@@ -6,11 +6,9 @@
   --wa: #1fa855;
   /*SVGVARS*/
 }
-body { color: #1b1b1f;
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='560' height='560'%3E%3Cfilter id='pl'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.028 0.034' numOctaves='5' seed='9' stitchTiles='stitch' result='t'/%3E%3CfeDiffuseLighting in='t' lighting-color='%23ffffff' surfaceScale='2.2' diffuseConstant='1.05' result='l'%3E%3CfeDistantLight azimuth='235' elevation='62'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='560' height='560' filter='url(%23pl)'/%3E%3C/svg%3E") 0 0/560px 560px,
-    #f3efe6;
-  background-blend-mode: multiply; }
+body { color: #1b1b1f; background: #f3efe6; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgb(243 239 230 / .5), rgb(243 239 230 / .5)), url("img/crinkle.jpg") center top / cover no-repeat; }
 /* scroll-reveal entrances park elements at translateX(48px); clip the scroller so they don't add sideways scroll */
 html { overflow-x: clip; }
 .sai-title, .sai-why h2, .sai-strip h2, .sai-world h2, .sai-banner h2, .sai-poster h3, .sai-slide__t, .sai-script, .sai-slide__name, .sai-wacard__name, .sai-wacard__big {
