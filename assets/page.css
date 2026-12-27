@@ -1,6 +1,9 @@
 /* Page CSS for Master Sai: only what the kit lacks (inside visuals, the service lists, the prayer wall). */
+@font-face{font-family:"Cinzel";src:url("fonts/cinzel.woff2") format("woff2");font-weight:600;font-display:swap}
 .nav__logo { display: inline-flex; align-items: center; gap: 10px; }
-.logo-mark { width: 28px; height: 28px; flex: none; }
+.logo-mark { width: 56px; height: 56px; flex: none; }
+.logo-word { font: 600 23px/1 "Cinzel", Georgia, serif; letter-spacing: .08em; text-transform: uppercase; background:linear-gradient(100deg,#8a5b12,#b98527 38%,#8a5b12 62%,#a8741f);-webkit-background-clip:text;background-clip:text;color:transparent; }
+@media (max-width: 420px) { .logo-mark { width: 46px; height: 46px; } .logo-word { font-size: 17.5px; letter-spacing: .03em; } .nav__logo { gap: 8px; } }
 .hero__media > img { object-position: var(--ly-pos, 50% 40%); }
 
 /* the eight most-asked: portrait tiles in two rows */
@@ -215,3 +218,8 @@ a.tile:hover .tile__head h3 { color: var(--gold); }
 @media (prefers-reduced-motion: reduce) {
   .btn--primary, .hero--sun .hero__kicker .dot { animation: none; }
 }
+
+/* medallion logo */
+.nav .nav__logo img.logo-mark, .nav__logo img.logo-mark { width: 56px !important; height: 56px !important; }
+@media (max-width: 420px) { .nav .nav__logo img.logo-mark { width: 46px !important; height: 46px !important; } }
+footer .nav__logo { gap: 14px; }
