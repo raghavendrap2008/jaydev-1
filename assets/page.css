@@ -223,3 +223,8 @@ a.tile:hover .tile__head h3 { color: var(--gold); }
 .nav .nav__logo img.logo-mark, .nav__logo img.logo-mark { width: 56px !important; height: 56px !important; }
 @media (max-width: 420px) { .nav .nav__logo img.logo-mark { width: 46px !important; height: 46px !important; } }
 footer .nav__logo { gap: 14px; }
+
+/* This picture has words near both edges, so its frame never gets narrower than the picture */
+@media (min-width: 900px) {
+  .hero--sun .hero__media:has(> img[src*="service-bad-luck"]) { aspect-ratio: 4 / 5; height: auto !important; min-height: 0 !important; max-height: calc(100svh - 184px); align-self: center; }
+}
