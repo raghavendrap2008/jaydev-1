@@ -1,3 +1,13 @@
 shots/
 .taste-skill/
 __pycache__/
+
+# never publish secrets or private files
+.env
+.env.*
+*.pem
+*.key
+*.sql
+*.bak
+*.log
+.DS_Store

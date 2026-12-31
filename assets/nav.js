@@ -1,3 +1,5 @@
+// Inside another site's frame nothing here can be clicked (clickjacking).
+if (window.top !== window.self) document.body.inert = true;
 // Tapping the word "Services" opens its list (on a phone, the same as the arrow); it never jumps away.
 document.querySelectorAll('.nav__item').forEach(item => {
   const link = item.querySelector(':scope > .nav__link');
