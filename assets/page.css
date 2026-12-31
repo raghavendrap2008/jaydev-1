@@ -228,3 +228,8 @@ footer .nav__logo { gap: 14px; }
 @media (min-width: 900px) {
   .hero--sun .hero__media:has(> img[src*="service-bad-luck"]) { aspect-ratio: 4 / 5; height: auto !important; min-height: 0 !important; max-height: calc(100svh - 184px); align-self: center; }
 }
+
+/* Prayers page: every picture shows whole, so the frame takes the picture's own shape */
+.pr-frame, .hero--sun .hero__media:has(> img[src*="shiva-dark"]) { flex: 0 0 auto !important; --pr: 9 / 16; --prh: min(760px, 82svh); aspect-ratio: var(--pr) !important; height: auto !important; min-height: 0 !important; max-height: none !important; width: min(100%, calc(var(--prh) * var(--pr))); justify-self: center; align-self: center; margin-inline: auto; }
+.pr-frame:has(> img[src*="pray-aghora"]) { --pr: 1134 / 754; }
+@media (max-width: 639px) { .pr-frame, .hero--sun .hero__media:has(> img[src*="shiva-dark"]) { width: 100%; } }
