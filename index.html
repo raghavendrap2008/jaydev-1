@@ -212,6 +212,21 @@ body.menu-open{overflow:hidden}
 .foot__note{margin-top:40px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);line-height:1.7}
 
 .fabs{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:grid;gap:12px}
+/* sliding services banner */
+.show{min-width:0;border-radius:4px;overflow:hidden;background:#17120d;box-shadow:0 0 0 1px var(--gold-2),0 50px 90px -40px rgba(27,27,31,.5)}
+.show__v{position:relative;aspect-ratio:1/1}
+.show__track{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.show__track::-webkit-scrollbar{display:none}
+.show__s{position:relative;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always}
+.show__s img{width:100%;height:100%;object-fit:cover}
+.show__s::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(transparent,rgba(16,11,7,.88))}
+.show__t{position:absolute;z-index:1;left:22px;right:22px;bottom:42px;color:#fff;font:600 clamp(32px,3.6vw,46px)/1.05 var(--f-serif)}
+.show__dots{position:absolute;z-index:2;left:22px;bottom:20px;display:flex;gap:7px;pointer-events:none}
+.show__dots i{width:7px;height:7px;border-radius:9px;background:rgba(255,255,255,.5);transition:width .3s,background .3s}
+.show__dots i.on{width:24px;background:var(--gold-lite)}
+.show__call{display:flex;align-items:center;justify-content:center;gap:12px;padding:17px 14px;border-top:1px solid var(--gold-2);color:var(--gold-lite);font:500 16px/1 var(--f-sans);white-space:nowrap}
+.show__call b{color:#fff;font-weight:600;font-size:21px}
+.show__call svg{width:21px;height:21px;flex:none}
 .fab{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 14px 30px -10px rgba(0,0,0,.4);transition:transform .35s var(--ease)}
 .fab:hover{transform:scale(1.08)}
 .fab--wa{background:#1fa855}.fab--call{background:var(--ink)}
@@ -221,8 +236,7 @@ body.menu-open{overflow:hidden}
   .hero{padding-top:34px}
   .strip{margin-top:80px}
   .hero__grid,.about{grid-template-columns:1fr}
-  .hero__grid .frame{order:-1;aspect-ratio:16/11;max-height:52vh}
-  .hero__grid .frame img{object-position:50% 9%}
+  .show{order:-1}.show__v{aspect-ratio:16/10;max-height:52vh;width:100%}
   .hero h1{margin-top:20px}.hero__sub{margin:20px 0 28px}
   .about .frame{aspect-ratio:16/11}
   .svcs{grid-template-columns:repeat(2,1fr)}
@@ -235,8 +249,8 @@ body.menu-open{overflow:hidden}
   .hero{padding-top:24px;padding-bottom:44px}
   .strip{margin-top:80px}
   .hero__grid{gap:22px}
-  .hero__grid .frame{aspect-ratio:auto;height:min(31vh,270px);max-height:none}
-  .hero__grid .frame__tag{display:none}
+  .show__v{aspect-ratio:4/3}.show__t{left:18px;right:18px;bottom:36px;font-size:31px}.show__dots{left:18px;bottom:16px}
+  .show__call{padding:15px 8px;gap:9px;font-size:15px}.show__call b{font-size:19px}
   .stat{padding:30px 10px;min-width:0}.stat b{font-size:31px}.stat span{letter-spacing:.12em}
   .stats__g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .fabs{transition:opacity .3s,visibility .3s}.fabs.is-wait{opacity:0;visibility:hidden}
@@ -310,16 +324,21 @@ body.menu-open{overflow:hidden}
       </div>
       <div class="hero__meta reveal" data-d="4"><span><b>30+</b><i>Years</i></span><span><b>25,000+</b><i>Lives guided</i></span><span><b>100%</b><i>Private</i></span></div>
     </div>
-    <figure class="frame" style="margin:0">
-      <img src="assets/img/golden-reader.jpg" alt="A robed figure of golden light reading an open book" loading="eager">
-      <svg class="kin" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M70 40 C120 140 90 180 150 250 C200 310 160 380 220 470"/>
-        <path d="M150 250 C210 240 250 300 320 300"/>
-        <path d="M220 470 C250 410 300 420 360 380"/>
-      </svg>
-      <span class="frame__tick tl"></span><span class="frame__tick tr"></span><span class="frame__tick bl"></span><span class="frame__tick br"></span>
-      <span class="frame__tag">Guidance, with grace</span>
-    </figure>
+    <div class="show" id="show" role="region" aria-label="Popular services">
+      <div class="show__v">
+        <div class="show__track">
+          <a class="show__s" href="black-magic-removal.html"><img src="assets/img/service-black-magic.jpg" alt="" width="960" height="1200" style="object-position:50% 78%" fetchpriority="high" decoding="async"><span class="show__t">Black magic removal</span></a>
+          <a class="show__s" href="love-problem-solution.html"><img src="assets/img/service-love.jpg" alt="" width="960" height="1200" style="object-position:50% 38%" loading="lazy" decoding="async"><span class="show__t">Love problem solution</span></a>
+          <a class="show__s" href="evil-eye-removal.html"><img src="assets/img/service-evil-eye.jpg" alt="" width="960" height="1200" style="object-position:50% 42%" loading="lazy" decoding="async"><span class="show__t">Evil eye removal</span></a>
+          <a class="show__s" href="get-your-ex-love-back.html"><img src="assets/img/service-ex-back.jpg" alt="" width="960" height="1200" style="object-position:50% 38%" loading="lazy" decoding="async"><span class="show__t">Get your ex love back</span></a>
+          <a class="show__s" href="bad-luck-removal.html"><img src="assets/img/service-bad-luck.jpg" alt="" width="960" height="1200" style="object-position:50% 6%" loading="lazy" decoding="async"><span class="show__t">Bad luck removal</span></a>
+          <a class="show__s" href="psychic-reading.html"><img src="assets/img/service-psychic.jpg" alt="" width="960" height="1200" style="object-position:50% 45%" loading="lazy" decoding="async"><span class="show__t">Psychic reading</span></a>
+          <a class="show__s" href="spiritual-healing.html"><img src="assets/img/service-healing.jpg" alt="" width="960" height="1200" style="object-position:50% 25%" loading="lazy" decoding="async"><span class="show__t">Spiritual healing</span></a>
+        </div>
+        <div class="show__dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <a class="show__call" href="tel:+19292825458"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 5c0 8 7 15 15 15l2-4-5-2-2 2c-2-1-5-4-6-6l2-2-2-5z"/></svg><span>Call Jaydev</span><b>+1 929-282-5458</b></a>
+    </div>
   </div>
 </section>
 
@@ -474,8 +493,26 @@ if (window.top !== window.self) document.body.inert = true;
   var sio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.querySelectorAll('[data-count],[data-text]').forEach(countEl);sio.unobserve(e.target);}});},{threshold:.4});
   var statsEl=document.querySelector('.stats');if(statsEl)sio.observe(statsEl);
 
-  var frame=document.querySelector('.hero .frame img');
-  addEventListener('scroll',function(){if(frame&&scrollY<900)frame.style.transform='translateY('+(scrollY*0.04)+'px)';},{passive:true});
+  // services banner: slides by itself, waits while someone is touching or pointing at it
+  (function(){
+    var box=document.getElementById('show'),tr=box.querySelector('.show__track'),dots=box.querySelectorAll('.show__dots i'),n=dots.length,hold=false,last=Date.now();
+    var c=tr.children[0].cloneNode(true);c.setAttribute('aria-hidden','true');c.tabIndex=-1;tr.appendChild(c);
+    function at(){return Math.round(tr.scrollLeft/tr.clientWidth);}
+    function mark(){var k=at()%n;dots.forEach(function(d,j){d.classList.toggle('on',j===k);});}
+    function home(){if(tr.scrollLeft>=n*tr.clientWidth-2)tr.scrollTo({left:0,behavior:'instant'});}
+    tr.addEventListener('scroll',function(){mark();home();},{passive:true});mark();
+    box.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')hold=true;});
+    box.addEventListener('pointerleave',function(){hold=false;last=Date.now();});
+    box.addEventListener('focusin',function(){hold=box.matches(':has(:focus-visible)');});
+    box.addEventListener('focusout',function(){hold=false;});
+    ['touchstart','touchmove','touchend'].forEach(function(t){tr.addEventListener(t,function(){last=Date.now();},{passive:true});});
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    setInterval(function(){
+      if(hold||document.hidden||Date.now()-last<3800)return;
+      last=Date.now();var next=tr.children[at()+1];
+      if(next){next.querySelector('img').loading='eager';tr.scrollTo({left:(at()+1)*tr.clientWidth,behavior:'smooth'});}
+    },400);
+  })();
 
   var burger=document.getElementById('burger'),mnav=document.getElementById('mnav');
   function setMenu(open){document.body.classList.toggle('menu-open',open);mnav.classList.toggle('open',open);burger.classList.toggle('x',open);burger.setAttribute('aria-expanded',open);}
