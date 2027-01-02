@@ -214,7 +214,7 @@ def closing(h2=f'Book a reading with {NAME}', line=None, msg=HELLO):
         <div class="span-2 start-11 footer__col"><h3>Contact</h3><ul><li><a href="tel:{TEL}">Call</a></li><li><a href="{e(wa(HELLO))}">WhatsApp</a></li><li><span>{AREA}</span></li></ul></div>
       </div>
       <div class="footer__legal">
-        <span>&copy; <span data-year>2026</span> {NAME}. For spiritual guidance only: results vary and nothing is guaranteed. Not a substitute for medical, legal or financial advice. In a crisis in the USA, call or text 988.</span>
+        <span>&copy; <span data-year>2027</span> {NAME}. All rights reserved. For spiritual guidance only: results vary and nothing is guaranteed. Not a substitute for medical, legal or financial advice. In a crisis in the USA, call or text 988.</span>
       </div>
     </div>
   </div>
